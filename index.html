@@ -208,7 +208,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
    Thailand/Vietnam time (both UTC+7).
    ========================================================= */
 const START='2027-01-29', END='2027-02-20', TZ='+07:00';
-const SEEDV=3; // bump when seed data changes; unedited seed records are upgraded in place
+const SEEDV=4; // bump when seed data changes; unedited seed records are upgraded in place
 const LS='a2h27', LSL='a2h27-local';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -314,6 +314,8 @@ function seed(){
   const setStop=(id,o)=>Object.assign(S.stops.find(x=>x.id===id),o);
   setStop('s_mook',{acc:'The Tropical Koh Mook',addr:'Tambon Ko Libong, 92110 Koh Mook',ref:'Booking.com 5773799079',checkin:'14:00',phone:'+66 89 938 8980',status:'booked',
     notes:'2 rooms (Superior Double + Standard Bungalow), 3 adults, breakfast included. THB 8,248.33 NOT PAID yet — Booking.com charges the card automatically. Free cancellation until 19 Jan 2027. Tell the property your arrival time.'});
+  setStop('s_lanta',{acc:'Lanta White Rock Resort',addr:'181 Yai, Moo 6, Ko Lanta Yai, Ko Lanta District, Krabi 81150',ref:'Booking.com 5488793229',checkin:'14:00',phone:'+66 90 265 6459',status:'paid',
+    notes:'Superior Cottage, 2 adults (Alessandro + Kris), 30 Jan – 3 Feb (4 nights). Check-in 14:00–22:00, check-out 11:00–12:00. Paid THB 10,493.01 (non-refundable, dates can\'t be changed) — split 50/50 Alessandro/Kris. Breakfast not included (THB 300 pp/night). Evening arrival from Krabi — tell the property your ETA.'});
   setStop('s_ngai',{acc:'Thapwarin Resort – Green Hotel',addr:'117 Moo 4, Lanta Yai, Krabi 81150, Ko Ngai',ref:'Booking.com 5612238451',checkin:'14:00',phone:'+66 81 894 3585',status:'paid',
     notes:'Beach Front Cottage, 3 adults, breakfast included. Paid THB 14,396.34 (non-refundable). Bring the card used to pay + passport to check-in. Check-out by 12:00.'});
   setStop('s_bkk1',{notes:'Alessandro lands BKK 19:25. The Krabi flight next day leaves from Don Mueang (DMK) at 15:55 — sleep near DMK or in town, relaxed morning.'});
@@ -420,6 +422,7 @@ function seed(){
   S.expenses=[
     {id:'e_iberia',desc:'Iberia/Qatar MAD ⇄ BKK return (Alessandro)',amt:672.97,cur:'EUR',paid:'t_a',split:['t_a'],cat:'Long-haul flights',date:START,country:'Other',notes:'Booking 7J2ELY. Personal — not shared.',u:SEEDV},
     {id:'e_airasia',desc:'AirAsia DMK → Krabi, 2 seats',amt:113,cur:'EUR',paid:'t_a',split:['t_a','t_k'],cat:'Transport',date:'2027-01-30',country:'TH',notes:'Booking EDC5MZ. Paid MYR 555.07 — the € amount is an estimate (≈ 4.9 MYR/€); correct it from your card statement.',u:SEEDV},
+    {id:'e_lanta',desc:'Lanta White Rock Resort, Koh Lanta (4 nights)',amt:10493.01,cur:'THB',paid:'t_a',split:['t_a','t_k'],cat:'Accommodation',date:'2027-01-30',country:'TH',notes:'Booking.com 5488793229, paid in full. Split between Alessandro and Kris (≈ THB 5,246.51 each).',u:SEEDV},
     {id:'e_ngai',desc:'Thapwarin Resort, Koh Ngai (2 nights)',amt:14396.34,cur:'THB',paid:'t_a',split:['t_a','t_k','t_d'],cat:'Accommodation',date:'2027-02-05',country:'TH',notes:'Booking.com 5612238451, paid in full.',u:SEEDV}];
 
   ['c_1:t_a','c_2:t_a','c_2:t_k'].forEach(k=>S.checks[k]={v:true,u:SEEDV});
